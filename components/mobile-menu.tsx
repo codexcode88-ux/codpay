@@ -59,14 +59,18 @@ export function MobileMenu() {
       </button>
 
       {mounted &&
-        open &&
         createPortal(
           <div
             id="mobile-menu"
             role="dialog"
             aria-modal="true"
             aria-label="Menu navigasi"
-            className="animate-in fade-in fixed inset-x-0 bottom-0 top-12 z-30 flex flex-col bg-background duration-200 md:hidden"
+            aria-hidden={!open}
+            inert={!open}
+            className={cn(
+              'fixed inset-x-0 bottom-0 top-12 z-30 flex flex-col bg-background transition-[transform,opacity,visibility] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:hidden',
+              open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-full opacity-0',
+            )}
           >
             <nav aria-label="Navigasi seluler" className="flex-1 overflow-y-auto px-6 py-4">
               <ul className="flex flex-col">
@@ -75,8 +79,11 @@ export function MobileMenu() {
                   return (
                     <li
                       key={item.href}
-                      className="animate-in fade-in slide-in-from-bottom-2 fill-mode-both border-b border-border/60"
-                      style={{ animationDelay: `${index * 40}ms` }}
+                      className={cn(
+                        'border-b border-border/60 transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none',
+                        open ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0',
+                      )}
+                      style={{ transitionDelay: open ? `${150 + index * 40}ms` : '0ms' }}
                     >
                       <Link
                         href={item.href}
