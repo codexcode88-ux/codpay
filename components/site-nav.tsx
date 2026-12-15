@@ -3,7 +3,7 @@
 import { LocaleLink as Link, useLocalePath } from '@/components/locale-link'
 import { cn } from '@/lib/utils'
 
-const NAV = [
+export const NAV = [
   { href: '/market', label: 'Market' },
   { href: '/harga', label: 'Harga' },
   { href: '/keamanan', label: 'Keamanan' },
