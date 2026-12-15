@@ -39,7 +39,7 @@ export function PartnershipDialog({
   return (
     <Dialog>
       <DialogTrigger className={triggerClassName}>{label}</DialogTrigger>
-      <DialogContent className="max-h-[90vh] overflow-y-auto border border-border bg-card p-8 sm:max-w-lg">
+      <DialogContent data-lenis-prevent className="max-h-[90vh] overflow-y-auto border border-border bg-card p-8 sm:max-w-lg">
         {state.status === 'success' ? (
           <div className="flex flex-col items-center gap-4 py-8 text-center" role="status">
             <CheckCircle2 className="size-10 text-silver" aria-hidden="true" />

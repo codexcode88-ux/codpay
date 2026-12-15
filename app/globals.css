@@ -72,6 +72,16 @@
   html {
     scroll-behavior: smooth;
   }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  html.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
   body {
     @apply bg-background text-foreground font-sans;
     font-feature-settings: 'cv11', 'ss01';

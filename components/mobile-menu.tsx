@@ -72,7 +72,7 @@ export function MobileMenu() {
               open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-full opacity-0',
             )}
           >
-            <nav aria-label="Navigasi seluler" className="flex-1 overflow-y-auto px-6 py-4">
+            <nav data-lenis-prevent aria-label="Navigasi seluler" className="flex-1 overflow-y-auto px-6 py-4">
               <ul className="flex flex-col">
                 {NAV.map((item, index) => {
                   const isActive = pathname === item.href

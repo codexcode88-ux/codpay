@@ -286,6 +286,7 @@ export function LanguageSwitcher({
 
       <div
         key={`${openCount}-${activeRegion}`}
+        data-lenis-prevent
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-5 pb-6 sm:px-6"
       >
         {regions.length === 0 ? (

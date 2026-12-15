@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { GoogleTranslate } from '@/components/google-translate'
+import { SmoothScroll } from '@/components/smooth-scroll'
 import { LOCALE_CODES, getTranslateTarget, isLocale } from '@/lib/i18n'
 import '../globals.css'
 
@@ -58,6 +59,7 @@ export default async function RootLayout({
     // Google Translate rewrites lang/class on <html> after hydration.
     <html lang="id" className={`${inter.variable} bg-background`} suppressHydrationWarning>
       <body className="antialiased">
+        <SmoothScroll />
         {children}
         <GoogleTranslate target={target} />
         {process.env.NODE_ENV === 'production' && <Analytics />}
