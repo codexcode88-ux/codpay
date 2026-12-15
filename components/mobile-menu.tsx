@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowUpRight, X } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { LocaleLink as Link, useLocalePath } from '@/components/locale-link'
 import { NAV } from '@/components/site-nav'
 import { cn } from '@/lib/utils'
@@ -36,16 +36,26 @@ export function MobileMenu() {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Buka menu"
+        onClick={() => setOpen((value) => !value)}
+        aria-label={open ? 'Tutup menu' : 'Buka menu'}
         aria-expanded={open}
         aria-controls="mobile-menu"
         className="-mr-1.5 flex size-8 items-center justify-center rounded-full text-foreground/80 transition-colors hover:text-foreground md:hidden"
       >
-        <span aria-hidden="true" className="flex w-5 flex-col gap-1.5">
-            <span className="h-px w-full rounded-full bg-current" />
-            <span className="h-px w-full rounded-full bg-current" />
-          </span>
+        <span aria-hidden="true" className="relative block h-2 w-5">
+          <span
+            className={cn(
+              'absolute inset-x-0 top-0 h-px rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none',
+              open && 'translate-y-[3.5px] rotate-45',
+            )}
+          />
+          <span
+            className={cn(
+              'absolute inset-x-0 bottom-0 h-px rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none',
+              open && '-translate-y-[3.5px] -rotate-45',
+            )}
+          />
+        </span>
       </button>
 
       {mounted &&
@@ -56,23 +66,8 @@ export function MobileMenu() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu navigasi"
-            className="fixed inset-0 z-50 flex flex-col bg-background md:hidden"
+            className="animate-in fade-in fixed inset-x-0 bottom-0 top-12 z-30 flex flex-col bg-background duration-200 md:hidden"
           >
-            <div className="flex h-12 items-center justify-between border-b border-border px-6">
-              <span className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                Menu
-              </span>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Tutup menu"
-                autoFocus
-                className="-mr-1.5 flex size-8 items-center justify-center rounded-full text-foreground/80 transition-colors hover:text-foreground"
-              >
-                <X className="size-5" aria-hidden="true" />
-              </button>
-            </div>
-
             <nav aria-label="Navigasi seluler" className="flex-1 overflow-y-auto px-6 py-4">
               <ul className="flex flex-col">
                 {NAV.map((item, index) => {
