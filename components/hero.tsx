@@ -16,7 +16,7 @@ export function Hero() {
           style={{ animationDelay: '120ms' }}
         >
           <span className="block">Saat pintu lain tertutup.</span>
-          <span className="text-chrome block">CODA membukanya.</span>
+          <span className="text-chrome block">Kami membukanya.</span>
         </h1>
         <p
           className="animate-rise max-w-2xl text-lg leading-relaxed text-silver text-pretty md:text-xl"
