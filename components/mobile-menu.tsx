@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, X } from 'lucide-react'
 import { LocaleLink as Link, useLocalePath } from '@/components/locale-link'
 import { NAV } from '@/components/site-nav'
 import { cn } from '@/lib/utils'
@@ -42,7 +42,10 @@ export function MobileMenu() {
         aria-controls="mobile-menu"
         className="-mr-1.5 flex size-8 items-center justify-center rounded-full text-foreground/80 transition-colors hover:text-foreground md:hidden"
       >
-        <Menu className="size-5" aria-hidden="true" />
+        <span aria-hidden="true" className="flex w-5 flex-col gap-1.5">
+            <span className="h-px w-full rounded-full bg-current" />
+            <span className="h-px w-full rounded-full bg-current" />
+          </span>
       </button>
 
       {mounted &&
