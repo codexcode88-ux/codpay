@@ -1,0 +1,41 @@
+import Image from 'next/image'
+import { LocaleLink as Link } from '@/components/locale-link'
+import { SiteNav } from '@/components/site-nav'
+import { LanguageSwitcher } from '@/components/language-switcher'
+
+export function SiteHeader() {
+  return (
+    <header className="fixed inset-x-0 top-0 z-40 bg-background/75 backdrop-blur-xl backdrop-saturate-150">
+      <div className="mx-auto grid h-12 max-w-5xl grid-cols-[1fr_auto_1fr] items-center gap-6 px-6">
+        <Link
+          href="/"
+          aria-label="CODA — beranda"
+          className="flex items-center justify-self-start opacity-90 transition-opacity hover:opacity-100"
+        >
+          <Image
+            src="/images/coda-logo.png"
+            alt="CODA"
+            width={640}
+            height={130}
+            priority
+            className="h-4 w-auto"
+          />
+        </Link>
+        <SiteNav />
+        <div className="flex items-center gap-3 justify-self-end">
+          <LanguageSwitcher id="header-language-switcher" compact />
+          <a
+            href="https://codanet.co"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whitespace-nowrap rounded-full bg-foreground px-3.5 py-1 text-xs font-medium text-background transition-opacity hover:opacity-85"
+          >
+            Portal Merchant
+            <span className="sr-only"> (membuka tab baru)</span>
+          </a>
+        </div>
+      </div>
+      <div className="h-px w-full bg-border" aria-hidden="true" />
+    </header>
+  )
+}
